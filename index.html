@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Start a hotel pilot · YouMind</title>
+<meta name="claude:search" content="A six-step hotel sign-up form for a 30-day sleep audio pilot, on a teal panel with a logo upload, date picker and thank-you page. A wizard or intake form for hotels and spas.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#199a91}a:hover{color:#14877f}
+.card{background:#fff;border-radius:30px;box-shadow:inset 0 0 0 1px #f2f2f2}
+.cta{display:inline-flex;align-items:center;gap:12px;height:54px;padding:8px 8px 8px 22px;border-radius:100px;border:none;background:linear-gradient(180deg,#199a91,#082725);color:#fff;font:500 17px/1.4 Inter,sans-serif;text-decoration:none;cursor:pointer}
+.cta i{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;color:#082725;font-size:18px}
+.sec{display:inline-flex;align-items:center;height:50px;padding:0 22px;border-radius:100px;border:none;background:rgba(0,0,0,.04);box-shadow:inset 0 0 0 1px rgba(15,15,15,.1);color:#031728;font:500 15px Inter,sans-serif;text-decoration:none}
+.chip{display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:100px;font-size:13px;font-weight:500;white-space:nowrap}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(3,23,40,.55)}
+.f{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(236,247,249,.8)}
+.f input,.f select{height:48px;border:none;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 14px;color:#fff;font:400 15px Inter,sans-serif;letter-spacing:0;text-transform:none}
+.f select{appearance:none;-webkit-appearance:none;width:100%;box-sizing:border-box;padding-right:46px;cursor:pointer}
+.f select option{color:#031728;background:#fff}
+.f input::placeholder,.f textarea::placeholder{color:rgba(236,247,249,.72);opacity:1}
+.f input:focus,.f select:focus{outline:none;box-shadow:inset 0 0 0 1.5px #66fcf1;background:rgba(255,255,255,.12)}
+.f select:hover{background:rgba(255,255,255,.12)}
+.sel{position:relative;display:block}
+.sel svg{position:absolute;right:16px;top:50%;transform:translateY(-50%);pointer-events:none}
+.opt{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;border-radius:100px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);font-size:14.5px;color:#ecf7f9;cursor:pointer}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.opt{transition:background .15s,box-shadow .15s}
+.opt:hover{background:rgba(255,255,255,.11)}
+.opt:has(input:checked){background:rgba(102,252,241,.13);box-shadow:inset 0 0 0 1px rgba(102,252,241,.55);color:#fff}
+.opt{position:relative;text-transform:none;letter-spacing:0;line-height:1.3}
+.opt input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.bx{flex:0 0 22px;width:22px;height:22px;box-sizing:border-box;border-radius:7px;border:1.5px solid rgba(236,247,249,.5);background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s,box-shadow .15s,transform .1s}
+.opt:active .bx{transform:scale(.9)}
+.bx svg{display:block;overflow:visible}
+.bx path{stroke-dasharray:16;stroke-dashoffset:16;transition:stroke-dashoffset .2s ease-out .05s}
+.opt input[type=radio] + .bx svg{display:none}
+.opt:hover .bx{border-color:#66fcf1;background:rgba(102,252,241,.08)}
+.opt input:checked + .bx{background:linear-gradient(180deg,#8ffdf6,#3fd9cf);border-color:transparent;box-shadow:0 0 0 4px rgba(102,252,241,.16),0 2px 6px rgba(0,0,0,.25)}
+.opt input[type=checkbox]:checked + .bx path{stroke-dashoffset:0}
+.opt input[type=radio] + .bx{border-radius:50%}
+.opt input[type=radio] + .bx::after{content:"";width:8px;height:8px;border-radius:50%;background:#031728;transform:scale(0);transition:transform .15s ease-out}
+.opt input[type=radio]:checked + .bx::after{transform:scale(1)}
+.opt input:focus-visible + .bx{outline:2px solid #66fcf1;outline-offset:3px}
+.yn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.yn .opt{min-height:48px;box-sizing:border-box}
+.dp{display:flex;align-items:center;gap:12px;width:100%;height:48px;box-sizing:border-box;padding:0 8px 0 16px;border:none;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);color:#fff;font:400 15px Inter,sans-serif;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer;transition:background .15s,box-shadow .15s}
+.dp:hover{background:rgba(255,255,255,.12)}
+.dp:focus-visible,.dp[aria-expanded=true]{outline:none;box-shadow:inset 0 0 0 1.5px #66fcf1;background:rgba(255,255,255,.12)}
+.dp .ic{margin-left:auto;flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:rgba(102,252,241,.14);display:flex;align-items:center;justify-content:center}
+.cal{position:absolute;top:calc(100% + 8px);left:0;z-index:5;width:300px;max-width:100%;box-sizing:border-box;padding:16px;border-radius:18px;background:#0d3f3c;box-shadow:inset 0 0 0 1px rgba(102,252,241,.22),0 18px 40px rgba(0,0,0,.35);text-transform:none;letter-spacing:0;color:#ecf7f9}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px;font-weight:500;color:#fff}
+.nb{width:36px;height:36px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#ecf7f9;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.nb:hover:not(:disabled){background:rgba(102,252,241,.16)}
+.nb:disabled{opacity:.35;cursor:default}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.wd{font-size:11px;color:rgba(236,247,249,.55);padding:4px 0}
+.day{height:36px;border:none;border-radius:10px;background:transparent;color:#ecf7f9;font:400 14px Inter,sans-serif;cursor:pointer;transition:background .12s}
+.day:hover:not(:disabled){background:rgba(102,252,241,.14)}
+.day:disabled{color:rgba(236,247,249,.25);cursor:default}
+.day:focus-visible,.nb:focus-visible{outline:2px solid #66fcf1;outline-offset:1px}
+.nf{display:flex;align-items:center;gap:6px;height:48px;box-sizing:border-box;padding:0 7px 0 14px;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);transition:background .15s,box-shadow .15s}
+.nf:hover{background:rgba(255,255,255,.12)}
+.nf:focus-within{box-shadow:inset 0 0 0 1.5px #66fcf1;background:rgba(255,255,255,.12)}
+.f .nf input,.f .nf input:focus{flex:1 1 auto;min-width:0;height:46px;padding:0;background:transparent;box-shadow:none;font-variant-numeric:tabular-nums}
+.sb{flex:0 0 34px;width:34px;height:34px;border:none;border-radius:9px;background:rgba(102,252,241,.14);color:#66fcf1;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .12s,transform .1s}
+.sb:hover:not(:disabled){background:rgba(102,252,241,.26)}
+.sb:active:not(:disabled){transform:scale(.92)}
+.sb:disabled{opacity:.35;cursor:default}
+.sb:focus-visible{outline:2px solid #66fcf1;outline-offset:2px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:18px;padding:0 0 26px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:19px;top:44px;bottom:4px;width:2px;border-radius:2px;background:#e3eceb}
+.tl li:last-child::before{display:none}
+.dot{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;background:#fff;color:#0a5f59;box-shadow:inset 0 0 0 1.5px #cfe3e1}
+.dot.on{background:linear-gradient(180deg,#199a91,#082725);color:#fff;box-shadow:0 0 0 6px rgba(25,154,145,.12)}
+.when{font-size:13.5px;font-weight:600;color:#0a5f59;margin-bottom:2px}
+
+/* added for the working page */
+[hidden]{display:none!important}
+.stepw:not([hidden]){display:contents}
+.f.bad input,.f.bad select,.f.bad .nf,.f.bad .dp{box-shadow:inset 0 0 0 1.5px #ff9b85}
+.opt.bad{box-shadow:inset 0 0 0 1.5px #ff9b85}
+.err{font-size:12.5px;line-height:1.4;letter-spacing:0;text-transform:none;color:#ffb3a3}
+.form-err{border-radius:14px;background:rgba(255,155,133,.14);box-shadow:inset 0 0 0 1px rgba(255,155,133,.5);color:#ffd7ce;padding:10px 14px;font-size:14px}
+.day.today{box-shadow:inset 0 0 0 1px rgba(102,252,241,.55)}
+.day.on{background:linear-gradient(180deg,#8ffdf6,#3fd9cf);color:#031728;font-weight:600;box-shadow:0 0 0 3px rgba(102,252,241,.16)}
+.drop{transition:background .15s,border-color .15s}
+.drop:hover,.drop:focus-visible{outline:none;border-color:#66fcf1!important;background:rgba(102,252,241,.08)!important}
+.drop.over{border-color:#66fcf1!important;border-style:solid!important;background:rgba(102,252,241,.14)!important;color:#fff!important}
+.pv{display:flex;align-items:center;gap:16px;min-height:104px;box-sizing:border-box;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(102,252,241,.45);text-transform:none;letter-spacing:0}
+.pv-img{flex:0 0 120px;width:120px;height:80px;border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;background-color:#fff;background-image:linear-gradient(45deg,#eef2f3 25%,transparent 25%),linear-gradient(-45deg,#eef2f3 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#eef2f3 75%),linear-gradient(-45deg,transparent 75%,#eef2f3 75%);background-size:14px 14px;background-position:0 0,0 7px,7px -7px,-7px 0}
+.pv-img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pv-img.pdf{background:#fbefeb;color:#b0412e;font:600 15px Inter,sans-serif;flex-direction:column;gap:2px}
+.pv-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;font-size:14px;line-height:1.4;color:#ecf7f9}
+.pv-info .nm{font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv-info .meta{font-size:13px;color:rgba(236,247,249,.7)}
+.pv-info .warn{font-size:12.5px;color:#ffd38a}
+.pv-info .ok{font-size:12.5px;color:#66fcf1}
+.pv-act{display:flex;flex-direction:column;gap:6px}
+.mini{height:34px;padding:0 14px;border-radius:100px;border:none;background:rgba(255,255,255,.1);color:#ecf7f9;font:500 13px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+.mini:hover{background:rgba(102,252,241,.2)}
+
+
+.cs-native{display:none!important}
+.cs-btn{display:block;width:100%;height:48px;border:none;border-radius:12px;background:rgba(255,255,255,.09);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 46px 0 14px;color:#fff;font:400 15px Inter,sans-serif;letter-spacing:0;text-transform:none;text-align:left;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,box-shadow .15s}
+.cs-btn.ph{color:rgba(236,247,249,.72)}
+.cs-btn:hover{background:rgba(255,255,255,.12)}
+.cs-btn:focus-visible,.cs-btn[aria-expanded=true]{outline:none;box-shadow:inset 0 0 0 1.5px #66fcf1;background:rgba(255,255,255,.12)}
+.f.bad .cs-btn{box-shadow:inset 0 0 0 1.5px #ff9b85}
+.cs-pop{position:absolute;top:calc(100% + 8px);left:0;right:0;z-index:6;padding:8px;border-radius:16px;background:#0d3f3c;box-shadow:inset 0 0 0 1px rgba(102,252,241,.22),0 18px 40px rgba(0,0,0,.35);text-transform:none;letter-spacing:0}
+.cs-q{display:block;width:100%;box-sizing:border-box;height:40px;margin-bottom:6px;border:none;border-radius:10px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);padding:0 12px;color:#fff;font:400 14px Inter,sans-serif}
+.cs-q::placeholder{color:rgba(236,247,249,.6)}
+.cs-q:focus{outline:none;box-shadow:inset 0 0 0 1.5px #66fcf1}
+.cs-list{max-height:264px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(102,252,241,.35) transparent}
+.cs-opt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:10px;font-size:14.5px;line-height:1.35;color:#ecf7f9;cursor:pointer}
+.cs-opt.act{background:rgba(102,252,241,.14)}
+.cs-opt.on{color:#66fcf1;font-weight:500}
+.cs-none{padding:10px 12px;font-size:14px;color:rgba(236,247,249,.6)}
+
+/* YouMind design system: site icons, Bespoke option cards, signature button, phone layout */
+.li-ck{flex:0 0 20px;height:20px;margin-top:2px;display:flex}
+.done-ck{display:block;height:60px}
+.ic-ar{display:block}
+.cta{height:54px;padding:8px 8px 8px 22px;box-sizing:border-box;font:500 18px/1.4 Inter,sans-serif;letter-spacing:-.36px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);white-space:nowrap}
+.cta i{flex:0 0 38px}
+.cta:hover i{background:#e7f8f7}
+.cta:focus-visible,.sec:focus-visible{outline:2px solid #66fcf1;outline-offset:3px}
+.og{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:4px}
+.og3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.yn{gap:10px}
+.opt,.yn .opt{justify-content:space-between;min-height:52px;box-sizing:border-box;padding:10px 16px;border-radius:16px;font-size:15px}
+.opt .bx,.opt input[type=radio] + .bx{order:2;flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:1.5px solid rgba(236,247,249,.42);background:none;box-shadow:none}
+.opt input:checked + .bx{border-color:transparent;background:none;box-shadow:none}
+.opt .bx svg,.opt input[type=radio] + .bx svg{display:block;flex:0 0 20px;opacity:0;transition:opacity .15s}
+.opt input:checked + .bx svg{opacity:1}
+.opt input[type=radio] + .bx::after{content:none}
+.bx path{stroke-dasharray:none;stroke-dashoffset:0}
+#pageForm > div{display:flow-root}
+.opt > span + span[style]{white-space:nowrap}
+@media (max-width:1000px){header nav{display:none!important}}
+@media (max-width:760px){
+header{margin:20px 20px 0!important;height:71px;box-sizing:border-box;padding:8px 10px 8px 18px!important;border-radius:50px!important}
+#pageForm > div > div{margin-top:20px!important;padding:0 16px!important}
+#pageForm section > div{flex:1 1 100%!important;padding:32px 22px 8px!important;box-shadow:none!important}
+#pilotForm{flex:1 1 100%!important;min-width:0;padding:28px 22px 32px!important}
+#pageForm h1{font-size:38px!important;line-height:1.1!important}
+#pageDone h1{font-size:34px!important;line-height:1.12!important}
+#pageDone > div > div{padding:40px 16px 0!important}
+#pageDone section{flex:1 1 100%!important;min-width:0}
+#pageDone .card{padding:24px 20px!important}
+.g2{grid-template-columns:minmax(0,1fr)}
+.og,.yn{grid-template-columns:minmax(0,1fr)}
+.og3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pv{flex-wrap:wrap}
+.cta{height:48px;padding:6px 8px 6px 18px;font-size:16px;gap:10px}
+.cta i{flex-basis:34px;width:34px;height:34px}
+.sec{height:48px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-arrow-ne" viewBox="0 0 20 20">
+      <g transform="translate(10 10) rotate(-45) translate(-8.834 -7.226)">
+        <path fill="currentColor" d="M10.14 0.4C10.16 0.38 10.57 0.28 11.05 0.17C11.54 0.06 11.94 -0.02 11.95 0C11.96 0.02 12.01 0.36 12.06 0.76C12.17 1.54 12.44 2.47 12.73 3.04C13.62 4.84 15.23 6.03 17.17 6.34L17.67 6.41L17.67 7.21L17.67 8L17.22 8.08C14.28 8.57 12.36 10.77 12 14.06C11.98 14.28 11.95 14.45 11.94 14.45C11.84 14.45 10.2 14.05 10.16 14.02C10.14 14 10.16 13.8 10.2 13.58C10.68 11.1 12.04 9.09 13.81 8.25L14.23 8.04L5.51 8.03L0 8.02L0 6.41L5.53 6.4L14.22 6.39L13.69 6.12C12.3 5.41 11.2 4.03 10.55 2.18C10.37 1.65 10.09 0.45 10.14 0.4Z"/>
+      </g>
+    </symbol><symbol id="icon-check" viewBox="0 0 19 18"><path d="M8.94902 17.9701C7.88539 17.9701 6.82175 17.8065 5.83993 17.3974C4.03993 16.7428 2.48539 15.5156 1.42175 13.8792C0.358116 12.2428 -0.132793 10.2792 0.0308435 8.39738C0.19448 6.43375 0.930843 4.63375 2.15812 3.16102C3.38539 1.68829 5.10357 0.624655 6.98539 0.215564C8.86721 -0.193526 10.8308 -0.02989 12.6308 0.788292C13.0399 0.951928 13.2036 1.44284 13.0399 1.85193C12.8763 2.26102 12.3854 2.42466 11.9763 2.26102C10.5036 1.60647 8.86721 1.44284 7.39448 1.77011C5.75812 2.09738 4.36721 2.99738 3.38539 4.22466C2.32175 5.45193 1.74902 6.92466 1.66721 8.56102C1.58539 10.1156 1.99448 11.7519 2.81266 13.061C3.63084 14.3701 4.93993 15.4337 6.41266 15.9247C7.88539 16.4974 9.52175 16.4974 11.0763 16.0883C12.549 15.6792 13.9399 14.6974 14.9217 13.4701C15.9036 12.2428 16.3945 10.6065 16.3945 9.05193V8.31556C16.3945 7.82466 16.7218 7.49738 17.2127 7.49738C17.7036 7.49738 18.0308 7.82466 18.0308 8.31556V8.97011C18.0308 10.9337 17.3763 12.8156 16.2308 14.3701C15.0854 15.9247 13.449 17.0701 11.5672 17.6428C10.6672 17.8065 9.84902 17.9701 8.94902 17.9701ZM8.94902 11.4247C8.70357 11.4247 8.53993 11.3428 8.3763 11.1792L5.92175 8.72466C5.59448 8.39738 5.59448 7.90647 5.92175 7.5792C6.24902 7.25193 6.73993 7.25193 7.06721 7.5792L8.94902 9.46102L16.5581 1.85193C16.8854 1.52466 17.3763 1.52466 17.7036 1.85193C18.0308 2.1792 18.0308 2.67011 17.7036 2.99738L9.52175 11.1792C9.35811 11.3428 9.19448 11.4247 8.94902 11.4247Z" fill="url(#paint0_linear_728_4745)"/></symbol><defs>
+<linearGradient id="paint0_linear_728_4745" x1="9.01542" y1="0" x2="9.01542" y2="17.9701" gradientUnits="userSpaceOnUse">
+<stop stop-color="#66FCF1"/>
+<stop offset="1" stop-color="#1D746F"/>
+</linearGradient>
+</defs></svg>
+<div id="pageForm"><div style="font-family:Inter,Arial,sans-serif;color:#031728;font-size:16px;line-height:1.6;min-height:1060px;background:linear-gradient(179.5deg,#cafdf9 0%,#ffffff 30%,#ffffff 100%);padding-bottom:64px"><header style="max-width:1320px;margin:20px auto 0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 12px 12px 36px;background:#fff;border-radius:100px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)"><div style="display:flex;flex-direction:column;align-items:center"><img src="data:image/png;base64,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" alt="YouMind" style="height:50px;width:auto;display:block"></div><nav style="display:flex;gap:32px;font-size:16px" aria-label="Site"><a href="#" style="color:#1c1c1c;text-decoration:none">Offerings</a><a href="#" style="color:#1c1c1c;text-decoration:none">The Science</a><a href="#" style="color:#1c1c1c;text-decoration:none">Insights</a><a href="#" style="color:#1c1c1c;text-decoration:none">Faqs</a></nav><a href="#" style="display:flex;align-items:center;gap:10px;height:50px;padding:0 10px 0 20px;border-radius:100px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);color:#1c1c1c;text-decoration:none">Contact Us <span style="width:30px;height:30px;border-radius:50%;background:#1c1c1c;color:#fff;display:flex;align-items:center;justify-content:center"><svg class="ic-ar" width="14" height="14" aria-hidden="true"><use href="#icon-arrow-ne"/></svg></span></a></header>
+<div style="max-width:1280px;margin:28px auto 0;padding:0 24px"><div style="font-size:15px;color:rgba(3,23,40,.6);margin-bottom:22px">Home / Hotels / <span style="color:#031728">Start a pilot</span></div>
+<section style="border-radius:28px;background:linear-gradient(180deg,#1a8a84 0%,#0b4744 55%,#062826 100%);display:flex;flex-wrap:wrap;overflow:hidden">
+<div style="flex:1 1 380px;padding:56px 48px;display:flex;flex-direction:column;gap:22px;color:#ecf7f9;box-shadow:inset -1px 0 0 rgba(255,255,255,.1)">
+<span style="font-size:13px;letter-spacing:.08em;color:rgba(236,247,249,.75)">FOR HOTELS AND SPAS</span>
+<h1 style="margin:0;font-size:54px;font-weight:500;line-height:1.05;letter-spacing:-.03em;color:#fff">Start a 30-day sleep audio pilot</h1>
+<p style="margin:0;font-size:17px;color:rgba(236,247,249,.75)">A card by every bed opens sleep audio on the guest's own phone. Nothing to install, no cost during the pilot, and a clear keep-or-stop decision on numbers you agree up front.</p>
+<ul style="list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;font-size:15.5px">
+<li style="display:flex;gap:12px"><span class="li-ck"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span><span><b style="font-weight:500">About 5 minutes</b> to fill in, six short steps</span></li>
+<li style="display:flex;gap:12px"><span class="li-ck"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span><span><b style="font-weight:500">One email</b> with your contract, launch kit and dashboard login</span></li>
+<li style="display:flex;gap:12px"><span class="li-ck"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span><span><b style="font-weight:500">Live in 14 days</b>, each team's part under 30 minutes</span></li>
+</ul></div>
+<form id="pilotForm" novalidate style="flex:1.25 1 520px;padding:48px;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;justify-content:space-between;align-items:center;color:rgba(236,247,249,.75);font-size:14px"><span>Step <span id="num">1</span> of 6</span><span id="title">Your property</span></div>
+<div style="height:4px;border-radius:4px;background:rgba(255,255,255,.12)"><div id="bar" style="height:4px;border-radius:4px;background:#66fcf1;width:17%;transition:width .3s ease"></div></div>
+<div class="stepw" data-k="0"><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">Your property</h2><div class="g2"><label class="f">Property name<input type="text" name="property_name" placeholder="Oriel Bay Hotel"></label><label class="f">Legal entity name<input type="text" name="legal_entity" placeholder="As on the contract"></label><label class="f">Registered address<input type="text" name="address" placeholder="Street, city, postcode"></label><label class="f">Country<span class="sel"><select name="country" id="country"><option value="" disabled selected>Choose a country</option><option value="AF">Afghanistan</option><option value="AX">Åland Islands</option><option value="AL">Albania</option><option value="DZ">Algeria</option><option value="AS">American Samoa</option><option value="AD">Andorra</option><option value="AO">Angola</option><option value="AI">Anguilla</option><option value="AQ">Antarctica</option><option value="AG">Antigua & Barbuda</option><option value="AR">Argentina</option><option value="AM">Armenia</option><option value="AW">Aruba</option><option value="AU">Australia</option><option value="AT">Austria</option><option value="AZ">Azerbaijan</option><option value="BS">Bahamas</option><option value="BH">Bahrain</option><option value="BD">Bangladesh</option><option value="BB">Barbados</option><option value="BY">Belarus</option><option value="BE">Belgium</option><option value="BZ">Belize</option><option value="BJ">Benin</option><option value="BM">Bermuda</option><option value="BT">Bhutan</option><option value="BO">Bolivia</option><option value="BA">Bosnia & Herzegovina</option><option value="BW">Botswana</option><option value="BV">Bouvet Island</option><option value="BR">Brazil</option><option value="IO">British Indian Ocean Territory</option><option value="VG">British Virgin Islands</option><option value="BN">Brunei</option><option value="BG">Bulgaria</option><option value="BF">Burkina Faso</option><option value="BI">Burundi</option><option value="KH">Cambodia</option><option value="CM">Cameroon</option><option value="CA">Canada</option><option value="CV">Cape Verde</option><option value="BQ">Caribbean Netherlands</option><option value="KY">Cayman Islands</option><option value="CF">Central African Republic</option><option value="TD">Chad</option><option value="CL">Chile</option><option value="CN">China</option><option value="CX">Christmas Island</option><option value="CC">Cocos (Keeling) Islands</option><option value="CO">Colombia</option><option value="KM">Comoros</option><option value="CG">Congo - Brazzaville</option><option value="CD">Congo - Kinshasa</option><option value="CK">Cook Islands</option><option value="CR">Costa Rica</option><option value="CI">Côte d’Ivoire</option><option value="HR">Croatia</option><option value="CU">Cuba</option><option value="CW">Curaçao</option><option value="CY">Cyprus</option><option value="CZ">Czechia</option><option value="DK">Denmark</option><option value="DJ">Djibouti</option><option value="DM">Dominica</option><option value="DO">Dominican Republic</option><option value="EC">Ecuador</option><option value="EG">Egypt</option><option value="SV">El Salvador</option><option value="GQ">Equatorial Guinea</option><option value="ER">Eritrea</option><option value="EE">Estonia</option><option value="SZ">Eswatini</option><option value="ET">Ethiopia</option><option value="FK">Falkland Islands</option><option value="FO">Faroe Islands</option><option value="FJ">Fiji</option><option value="FI">Finland</option><option value="FR">France</option><option value="GF">French Guiana</option><option value="PF">French Polynesia</option><option value="TF">French Southern Territories</option><option value="GA">Gabon</option><option value="GM">Gambia</option><option value="GE">Georgia</option><option value="DE">Germany</option><option value="GH">Ghana</option><option value="GI">Gibraltar</option><option value="GR">Greece</option><option value="GL">Greenland</option><option value="GD">Grenada</option><option value="GP">Guadeloupe</option><option value="GU">Guam</option><option value="GT">Guatemala</option><option value="GG">Guernsey</option><option value="GN">Guinea</option><option value="GW">Guinea-Bissau</option><option value="GY">Guyana</option><option value="HT">Haiti</option><option value="HM">Heard & McDonald Islands</option><option value="HN">Honduras</option><option value="HK">Hong Kong SAR China</option><option value="HU">Hungary</option><option value="IS">Iceland</option><option value="IN">India</option><option value="ID">Indonesia</option><option value="IR">Iran</option><option value="IQ">Iraq</option><option value="IE">Ireland</option><option value="IM">Isle of Man</option><option value="IL">Israel</option><option value="IT">Italy</option><option value="JM">Jamaica</option><option value="JP">Japan</option><option value="JE">Jersey</option><option value="JO">Jordan</option><option value="KZ">Kazakhstan</option><option value="KE">Kenya</option><option value="KI">Kiribati</option><option value="KW">Kuwait</option><option value="KG">Kyrgyzstan</option><option value="LA">Laos</option><option value="LV">Latvia</option><option value="LB">Lebanon</option><option value="LS">Lesotho</option><option value="LR">Liberia</option><option value="LY">Libya</option><option value="LI">Liechtenstein</option><option value="LT">Lithuania</option><option value="LU">Luxembourg</option><option value="MO">Macao SAR China</option><option value="MG">Madagascar</option><option value="MW">Malawi</option><option value="MY">Malaysia</option><option value="MV">Maldives</option><option value="ML">Mali</option><option value="MT">Malta</option><option value="MH">Marshall Islands</option><option value="MQ">Martinique</option><option value="MR">Mauritania</option><option value="MU">Mauritius</option><option value="YT">Mayotte</option><option value="MX">Mexico</option><option value="FM">Micronesia</option><option value="MD">Moldova</option><option value="MC">Monaco</option><option value="MN">Mongolia</option><option value="ME">Montenegro</option><option value="MS">Montserrat</option><option value="MA">Morocco</option><option value="MZ">Mozambique</option><option value="MM">Myanmar (Burma)</option><option value="NA">Namibia</option><option value="NR">Nauru</option><option value="NP">Nepal</option><option value="NL">Netherlands</option><option value="NC">New Caledonia</option><option value="NZ">New Zealand</option><option value="NI">Nicaragua</option><option value="NE">Niger</option><option value="NG">Nigeria</option><option value="NU">Niue</option><option value="NF">Norfolk Island</option><option value="KP">North Korea</option><option value="MK">North Macedonia</option><option value="MP">Northern Mariana Islands</option><option value="NO">Norway</option><option value="OM">Oman</option><option value="PK">Pakistan</option><option value="PW">Palau</option><option value="PS">Palestinian Territories</option><option value="PA">Panama</option><option value="PG">Papua New Guinea</option><option value="PY">Paraguay</option><option value="PE">Peru</option><option value="PH">Philippines</option><option value="PN">Pitcairn Islands</option><option value="PL">Poland</option><option value="PT">Portugal</option><option value="PR">Puerto Rico</option><option value="QA">Qatar</option><option value="RE">Réunion</option><option value="RO">Romania</option><option value="RU">Russia</option><option value="RW">Rwanda</option><option value="WS">Samoa</option><option value="SM">San Marino</option><option value="ST">São Tomé & Príncipe</option><option value="SA">Saudi Arabia</option><option value="SN">Senegal</option><option value="RS">Serbia</option><option value="SC">Seychelles</option><option value="SL">Sierra Leone</option><option value="SG">Singapore</option><option value="SX">Sint Maarten</option><option value="SK">Slovakia</option><option value="SI">Slovenia</option><option value="SB">Solomon Islands</option><option value="SO">Somalia</option><option value="ZA">South Africa</option><option value="GS">South Georgia & South Sandwich Islands</option><option value="KR">South Korea</option><option value="SS">South Sudan</option><option value="ES">Spain</option><option value="LK">Sri Lanka</option><option value="BL">St. Barthélemy</option><option value="SH">St. Helena</option><option value="KN">St. Kitts & Nevis</option><option value="LC">St. Lucia</option><option value="MF">St. Martin</option><option value="PM">St. Pierre & Miquelon</option><option value="VC">St. Vincent & Grenadines</option><option value="SD">Sudan</option><option value="SR">Suriname</option><option value="SJ">Svalbard & Jan Mayen</option><option value="SE">Sweden</option><option value="CH">Switzerland</option><option value="SY">Syria</option><option value="TW">Taiwan</option><option value="TJ">Tajikistan</option><option value="TZ">Tanzania</option><option value="TH">Thailand</option><option value="TL">Timor-Leste</option><option value="TG">Togo</option><option value="TK">Tokelau</option><option value="TO">Tonga</option><option value="TT">Trinidad & Tobago</option><option value="TN">Tunisia</option><option value="TR">Türkiye</option><option value="TM">Turkmenistan</option><option value="TC">Turks & Caicos Islands</option><option value="TV">Tuvalu</option><option value="UM">U.S. Outlying Islands</option><option value="VI">U.S. Virgin Islands</option><option value="UG">Uganda</option><option value="UA">Ukraine</option><option value="AE">United Arab Emirates</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="UY">Uruguay</option><option value="UZ">Uzbekistan</option><option value="VU">Vanuatu</option><option value="VA">Vatican City</option><option value="VE">Venezuela</option><option value="VN">Vietnam</option><option value="WF">Wallis & Futuna</option><option value="EH">Western Sahara</option><option value="YE">Yemen</option><option value="ZM">Zambia</option><option value="ZW">Zimbabwe</option></select><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><div class="f"><label for="rt">Total rooms</label><div class="nf"><input id="rt" type="text" inputmode="numeric" placeholder="210" name="rooms_total" autocomplete="off"><button type="button" class="sb" data-st="rt:-10" disabled aria-label="10 fewer rooms"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="sb" data-st="rt:10" aria-label="10 more rooms"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div><div class="f"><label for="rp">Rooms in the pilot</label><div class="nf"><input id="rp" type="text" inputmode="numeric" placeholder="210" name="rooms_pilot" autocomplete="off"><button type="button" class="sb" data-st="rp:-10" disabled aria-label="10 fewer pilot rooms"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button><button type="button" class="sb" data-st="rp:10" aria-label="10 more pilot rooms"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7h8M7 3v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div></div></div><div class="f" style="margin-top:4px">Room types<div class="og og3"><label class="opt"><input value="Standard" type="checkbox" name="room_types[]" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Standard</label><label class="opt"><input value="Suite" type="checkbox" name="room_types[]" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Suite</label><label class="opt"><input value="Family" type="checkbox" name="room_types[]" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Family</label><label class="opt"><input value="Accessible" type="checkbox" name="room_types[]" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Accessible</label><label class="opt"><input value="Quiet spaces" type="checkbox" name="room_types[]" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Quiet spaces</label></div></div></div></div><div class="stepw" data-k="1" hidden><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">Who runs it</h2><div class="g2"><label class="f">Hotel owner, full name<input type="text" name="owner_name" placeholder="Runs the pilot day to day"></label><label class="f">Title<input type="text" name="owner_title" placeholder="GM, spa director or guest-experience lead"></label><label class="f">Hotel owner email<input type="email" name="owner_email" placeholder="name@hotel.com"></label><label class="f">Budget holder, if different<input type="text" name="budget_name" placeholder="Full name"></label><label class="f">Budget holder email<input type="email" name="budget_email" placeholder=""></label><label class="f">Marketing approver email<input type="email" name="marketing_email" placeholder="Approves the card and page"></label></div></div></div><div class="stepw" data-k="2" hidden><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">Your pilot</h2><div class="g2" style="align-items:end"><div class="f" id="goliveF" style="position:relative"><input type="hidden" name="golive_date" id="goliveV"><span id="golive">Target go-live date</span><button type="button" class="dp" id="dpBtn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="golive"><span id="dpText" style="color:rgba(236,247,249,.5)">Choose a date</span><span id="dpIn" style="font-size:12.5px;color:#66fcf1;white-space:nowrap" hidden></span><span class="ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="11" rx="2.5" fill="none" stroke="#66fcf1" stroke-width="1.5"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3" fill="none" stroke="#66fcf1" stroke-width="1.5" stroke-linecap="round"/></svg></span></button><div id="cal" hidden><div class="cal" role="dialog" aria-label="Choose a go-live date"><div class="cal-h"><button type="button" class="nb" id="prevMo" aria-label="Previous month" disabled><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8.5 3 4.5 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="moLabel"></span><button type="button" class="nb" id="nextMo" aria-label="Next month"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M5.5 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="cg"><span class="wd">Mo</span><span class="wd">Tu</span><span class="wd">We</span><span class="wd">Th</span><span class="wd">Fr</span><span class="wd">Sa</span><span class="wd">Su</span><span id="calDays" style="display:contents"></span></div><div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.1);font-size:12.5px;line-height:1.5;color:rgba(236,247,249,.7)">Pick a date within the next 14 days. Go-live is no later than 14 days after you sign.</div></div></div></div><div class="f">Ask guests for an email to keep listening at home?<div class="yn"><label class="opt"><input value="Yes" type="radio" name="guest_signup" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Yes</label><label class="opt"><input value="No" type="radio" name="guest_signup" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>No</label></div></div></div><div class="f">Where else guests hear about it<div class="og"><label class="opt"><input value="Check-in mention" type="checkbox" name="touchpoints[]" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Check-in mention</label><label class="opt"><input value="Welcome letter" type="checkbox" name="touchpoints[]" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Welcome letter</label><label class="opt"><input value="Pre-arrival email" type="checkbox" name="touchpoints[]" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Pre-arrival email</label><label class="opt"><input value="In-room TV or app" type="checkbox" name="touchpoints[]" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>In-room TV or app</label></div></div><div class="f">Morning question, “How did you sleep?”<div class="og"><label class="opt"><input value="On" type="radio" name="morning_question" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>On</label><label class="opt"><input value="Off" type="radio" name="morning_question" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Off</label></div></div></div></div><div class="stepw" data-k="3" hidden><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">How we judge it</h2><p style="margin:0;color:rgba(236,247,249,.75);font-size:15px">Three measures are always in. Pick the fourth. Targets are agreed at kick-off.</p><div style="display:grid;gap:10px"><div class="opt" style="border-radius:16px;justify-content:space-between"><span>1 · Guest listening</span><span style="color:#66fcf1">Always in · 25%</span></div><div class="opt" style="border-radius:16px;justify-content:space-between"><span>2 · Guest feedback in post-stay survey</span><span style="color:#66fcf1">Always in · 70%</span></div><div class="opt" style="border-radius:16px;justify-content:space-between"><span>3 · Guest page sign-ups</span><span style="color:#66fcf1">Always in</span></div></div><div class="f">4 · Your choice<div class="og"><label class="opt"><input value="How guests say they slept" type="radio" name="measure_4" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>How guests say they slept</label><label class="opt"><input value="Spa add-ons" type="radio" name="measure_4" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Spa add-ons</label><label class="opt"><input value="Review mentions of sleep" type="radio" name="measure_4" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Review mentions of sleep</label><label class="opt"><input value="Post-stay subscriptions" type="radio" name="measure_4" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Post-stay subscriptions</label></div></div></div></div><div class="stepw" data-k="4" hidden><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">Your brand</h2><div style="display:flex;flex-direction:column;gap:18px"><div class="f" id="logoF">Logo<span id="drop" class="drop" tabindex="0" role="button" aria-label="Upload your logo" style="display:flex;align-items:center;justify-content:center;min-height:104px;padding:16px 20px;box-sizing:border-box;border-radius:16px;border:1px dashed rgba(255,255,255,.35);background:rgba(255,255,255,.05);text-align:center;font-size:14px;line-height:1.5;letter-spacing:0;text-transform:none;color:rgba(236,247,249,.8);cursor:pointer">Drop SVG, PDF or PNG, 1,000 px wide or more</span><input type="file" id="logoInput" hidden accept=".svg,.pdf,.png,.jpg,.jpeg,.webp,image/svg+xml,application/pdf,image/png,image/jpeg,image/webp"><div class="pv" id="pv" hidden><div class="pv-img" id="pvImg"></div><div class="pv-info"><span class="nm" id="pvName"></span><span class="meta" id="pvMeta"></span><span id="pvCheck"></span></div><div class="pv-act"><button type="button" class="mini" id="pvChange">Replace</button><button type="button" class="mini" id="pvRemove">Remove</button></div></div></div><label class="f">Brand colours<input type="text" name="brand_colours" placeholder="#0B3D5C, #E8D9C5"></label></div><div class="f">Room cards<div class="og"><label class="opt"><input value="We print them from your files" type="radio" name="room_cards" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>We print them from your files</label><label class="opt"><input value="Please send printed cards" type="radio" name="room_cards" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Please send printed cards</label></div></div></div></div><div class="stepw" data-k="5" hidden><div style="display:flex;flex-direction:column;gap:18px"><h2 style="margin:0;font-size:28px;font-weight:500;color:#fff">Contract</h2><div class="f">Governing law<div class="og"><label class="opt"><input value="Hong Kong (standard)" type="radio" name="governing_law" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Hong Kong (standard)</label><label class="opt"><input value="A US state, please" type="radio" name="governing_law" ><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>A US state, please</label></div></div><label class="f" id="usStateF" hidden>Which US state<span class="sel"><select name="us_state" id="usState"><option value="" disabled selected>Choose a state</option><option>Alabama</option><option>Alaska</option><option>Arizona</option><option>Arkansas</option><option>California</option><option>Colorado</option><option>Connecticut</option><option>Delaware</option><option>District of Columbia</option><option>Florida</option><option>Georgia</option><option>Hawaii</option><option>Idaho</option><option>Illinois</option><option>Indiana</option><option>Iowa</option><option>Kansas</option><option>Kentucky</option><option>Louisiana</option><option>Maine</option><option>Maryland</option><option>Massachusetts</option><option>Michigan</option><option>Minnesota</option><option>Mississippi</option><option>Missouri</option><option>Montana</option><option>Nebraska</option><option>Nevada</option><option>New Hampshire</option><option>New Jersey</option><option>New Mexico</option><option>New York</option><option>North Carolina</option><option>North Dakota</option><option>Ohio</option><option>Oklahoma</option><option>Oregon</option><option>Pennsylvania</option><option>Rhode Island</option><option>South Carolina</option><option>South Dakota</option><option>Tennessee</option><option>Texas</option><option>Utah</option><option>Vermont</option><option>Virginia</option><option>Washington</option><option>West Virginia</option><option>Wisconsin</option><option>Wyoming</option></select><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5.5 7 9.5l4-4" fill="none" stroke="#66fcf1" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></label><div style="border-radius:18px;background:rgba(255,255,255,.07);padding:16px 18px;font-size:14.5px;color:#ecf7f9"><b style="font-weight:500">What you get next</b><br>YouMind reviews your pilot, then one email brings the contract to sign online, your launch kit and your YouMind dashboard login. The pilot is free; nothing is owed unless you choose to continue.</div><div class="f" id="signerF">Who signs the contract<div class="yn"><label class="opt"><input value="me" type="radio" name="signer" checked><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>I will sign for the hotel</label><label class="opt"><input value="other" type="radio" name="signer"><span class="bx" aria-hidden="true"><svg width="20" height="20" aria-hidden="true"><use href="#icon-check"/></svg></span>Someone else will sign</label></div></div><div class="g2" id="signerBox" hidden><label class="f">Signer full name<input type="text" name="signer_name" placeholder="Full name"></label><label class="f">Signer title<input type="text" name="signer_title" placeholder="e.g. Managing Director"></label><label class="f" style="grid-column:1/-1">Signer email<input type="email" name="signer_email" placeholder="name@hotel.com"></label></div></div></div>
+<div class="form-err" id="formErr" hidden></div><div id="formText" hidden><span data-k="fill">Please fill this in.</span><span data-k="email">Please check this email address.</span><span data-k="rooms_total">How many rooms does the hotel have?</span><span data-k="rooms_pilot">How many rooms join the pilot?</span><span data-k="rooms_more">Can't be more than the total rooms.</span><span data-k="date">Please choose a date.</span><span data-k="country">Please choose a country.</span><span data-k="state">Please choose a state.</span><span data-k="logo_type">Please use an SVG, PDF or PNG file (JPG and WebP also work).</span><span data-k="logo_size">That file is over 10 MB. Please use a smaller one.</span><span data-k="send">Sorry, we couldn't send your request. Please try again, or write to stephen@youmind.org.</span><span data-k="today">today</span><span data-k="in_day">in 1 day</span><span data-k="in_days">in {n} days</span><span data-k="pdf_ok">PDF prints sharp at any size.</span><span data-k="svg_ok">SVG prints sharp at any size.</span><span data-k="px_ok">{w} × {h} px, sharp enough to print.</span><span data-k="px_warn">{w} × {h} px. May print blurry; 1,000 px wide or more is best.</span><span data-k="no_preview">No preview for this file, but it will still be sent.</span><span data-k="search_country">Search countries</span><span data-k="search_state">Search states</span><span data-k="t1">Your property</span><span data-k="t2">Who runs it</span><span data-k="t3">Your pilot</span><span data-k="t4">How we judge it</span><span data-k="t5">Your brand</span><span data-k="t6">Contract</span></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:8px">
+<button type="button" id="backBtn" class="sec" style="background:#f5f5f5">Back</button>
+<button type="button" id="nextBtn" class="cta">Next<i><svg class="ic-ar" width="18" height="18" aria-hidden="true"><use href="#icon-arrow-ne"/></svg></i></button>
+<button type="submit" id="submitBtn" class="cta" hidden>Request my pilot<i><svg class="ic-ar" width="18" height="18" aria-hidden="true"><use href="#icon-arrow-ne"/></svg></i></button>
+</div></form></section></div></div></div>
+<div id="pageDone" hidden><div style="font-family:Inter,Arial,sans-serif;color:#031728;font-size:16px;line-height:1.6;min-height:1000px;background:linear-gradient(179.5deg,#cafdf9 0%,#ffffff 30%,#ffffff 100%);padding-bottom:64px"><div style="max-width:1180px;margin:0 auto;padding:72px 24px 0;display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<section style="flex:1 1 440px;display:flex;flex-direction:column;gap:24px">
+<span class="done-ck"><svg width="60" height="60" aria-hidden="true"><use href="#icon-check"/></svg></span>
+<h1 tabindex="-1" id="doneTitle" style="margin:0;font-size:48px;font-weight:500;line-height:1.06;letter-spacing:-.03em;color:#1e1f2b">Thank you, <span class="js-name">Oriel Bay Hotel</span>. Your pilot request is in.</h1>
+<p style="margin:0;font-size:19px;color:#565656;max-width:520px">Here is what happens next. You don't need to do anything until our email arrives.</p>
+<div style="border-radius:28px;background:linear-gradient(180deg,#199a91 0%,#082725 100%);color:#ecf7f9;padding:26px 30px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between"><div><span style="font-size:12px;letter-spacing:.08em;color:rgba(236,247,249,.75)">YOUR PILOT CODE</span><div style="font-size:36px;font-weight:500;letter-spacing:.02em;color:#fff;line-height:1.2"><span class="js-code">ORIELBAY</span></div></div><span style="font-size:14px;max-width:240px;color:rgba(236,247,249,.85)">Quote it whenever you write to us about your pilot.</span></div>
+<div class="card" style="padding:20px 24px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:#e7f8f7"><span style="font-size:15px;flex:1 1 240px">So our email doesn't land in spam, add <b style="font-weight:500">stephen@youmind.org</b> to your contacts.</span><a href="https://youmind.org" class="sec" style="background:#fff">Back to youmind.org</a></div>
+</section>
+<section class="card" style="flex:1 1 440px;padding:34px 36px;box-shadow:0 18px 44px rgba(3,23,40,.06),inset 0 0 0 1px #f2f2f2">
+<h2 style="margin:0 0 24px;font-size:24px;font-weight:500;letter-spacing:-.01em">What happens next</h2>
+<ol class="tl"><li><span class="dot on">1</span><div><div class="when">Now</div><span style="font-size:15.5px">Your request is saved and your pilot has a code: <span class="js-code">ORIELBAY</span>. A copy of your answers is on its way to your inbox.</span></div></li><li><span class="dot">2</span><div><div class="when">Within 1 working day</div><span style="font-size:15.5px">YouMind prepares your contract and checks it.</span></div></li><li><span class="dot">3</span><div><div class="when">Then, one email</div><span style="font-size:15.5px">From stephen@youmind.org: your contract to sign online, your launch kit and your YouMind dashboard login.</span></div></li><li><span class="dot">4</span><div><div class="when">Days 0 to 14</div><span style="font-size:15.5px">Your teams each do a short part. Cards go in rooms, and you go live.</span></div></li><li><span class="dot">5</span><div><div class="when">30 days live</div><span style="font-size:15.5px">Guests listen; you see the numbers in your dashboard. Then a Final Review.</span></div></li></ol>
+</section>
+</div></div></div>
+<script>
+(function () {
+  /* ---------- settings ---------- */
+  // Where the form is sent. Empty = only show the thank-you page (demo).
+  // When set, the form is POSTed as multipart/form-data, the logo file included.
+  // If the server answers JSON {"code":"ORIELBAY"}, that code is shown.
+  var SUBMIT_URL = '';
+  var SENDER_EMAIL = 'stephen@youmind.org';
+  var MAX_LOGO_MB = 10;
+  var MIN_LOGO_WIDTH = 1000;
+  var MAX_GOLIVE_DAYS = 14;
+  var LANG = document.documentElement.lang || 'en';
+  if (/^en$/i.test(LANG)) LANG = 'en-GB';
+
+  var $ = function (id) { return document.getElementById(id); };
+  // All wording lives in #formText in the page, so a translation plugin can translate it.
+  function T(k, v) {
+    var el = document.querySelector('#formText [data-k="' + k + '"]'), t = el ? el.textContent : k;
+    if (v) Object.keys(v).forEach(function (n) { t = t.replace('{' + n + '}', v[n]); });
+    return t;
+  }
+  var TITLES = [1, 2, 3, 4, 5, 6].map(function (n) { return T('t' + n); });
+
+  // Country names in the page's language
+  try {
+    var dn = new Intl.DisplayNames([LANG], { type: 'region' }), csel = $('country');
+    if (!/^en/i.test(LANG)) {
+      Array.prototype.forEach.call(csel.options, function (o) { if (o.value) { var n = dn.of(o.value); if (n) o.textContent = n; } });
+      var keep = Array.prototype.slice.call(csel.options, 1).sort(function (a, b) { return a.textContent.localeCompare(b.textContent, LANG); });
+      keep.forEach(function (o) { csel.appendChild(o); });
+    }
+  } catch (e) {}
+
+  var form = $('pilotForm');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.stepw'));
+  var cur = 0;
+
+  /* ---------- steps ---------- */
+  function show(i) {
+    cur = i;
+    steps.forEach(function (s, k) { s.hidden = k !== i; });
+    $('num').textContent = i + 1;
+    $('title').textContent = TITLES[i];
+    $('bar').style.width = Math.round((i + 1) / 6 * 100) + '%';
+    $('nextBtn').hidden = i === 5;
+    $('submitBtn').hidden = i !== 5;
+    $('formErr').hidden = true;
+    closeCal();
+  }
+  $('nextBtn').addEventListener('click', function () { if (validate(cur)) { show(cur + 1); toForm(); } });
+  $('backBtn').addEventListener('click', function () { if (cur > 0) { show(cur - 1); toForm(); } });
+  function toForm() {
+    var r = form.getBoundingClientRect();
+    if (r.top < 0) window.scrollTo({ top: window.scrollY + r.top - 20, behavior: 'smooth' });
+  }
+  form.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (e.key === 'Enter' && t.tagName === 'INPUT' && t.type !== 'checkbox' && t.type !== 'radio') {
+      e.preventDefault();
+      if (cur < 5) $('nextBtn').click();
+    }
+  });
+
+  /* ---------- errors: shown only when needed, so the layout stays as designed ---------- */
+  function setErr(el, msg) {
+    var f = el.classList && el.classList.contains('f') ? el : el.closest('.f');
+    if (!f) return;
+    f.classList.toggle('bad', !!msg);
+    var e = f.querySelector(':scope > .err');
+    if (msg) { if (!e) { e = document.createElement('span'); e.className = 'err'; f.appendChild(e); } e.textContent = msg; }
+    else if (e) e.remove();
+  }
+  form.addEventListener('input', function (e) { if (e.target.closest('.f.bad')) setErr(e.target, ''); });
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function field(n) { return form.querySelector('[name="' + n + '"]'); }
+  function validate(i) {
+    var ok = true, first = null;
+    function check(el, msg) { setErr(el, msg); if (msg) { ok = false; if (!first) first = el; } }
+    function need(n, msg) { var el = field(n); check(el, el.value.trim() ? '' : (msg || T('fill'))); }
+    function mail(n, req) {
+      var el = field(n), v = el.value.trim();
+      check(el, !v ? (req ? T('fill') : '') : (EMAIL.test(v) ? '' : T('email')));
+    }
+    if (i === 0) {
+      need('property_name'); need('legal_entity'); need('address');
+      check($('country'), $('country').value ? '' : T('country'));
+      var rt = num(rtI.value), rp = num(rpI.value);
+      check(rtI, rt ? '' : T('rooms_total'));
+      check(rpI, !rp ? T('rooms_pilot') : (rt && rp > rt ? T('rooms_more') : ''));
+    }
+    if (i === 1) { need('owner_name'); mail('owner_email', true); mail('budget_email'); mail('marketing_email'); }
+    if (i === 2) check($('dpBtn'), picked ? '' : T('date'));
+    if (i === 5) {
+      if (usState()) check($('usState'), $('usState').value ? '' : T('state'));
+      if (otherSigner()) { need('signer_name'); mail('signer_email', true); }
+    }
+    if (first) (first._csBtn || first).focus();
+    return ok;
+  }
+
+  /* ---------- room numbers with +/- 10 ---------- */
+  var rtI = $('rt'), rpI = $('rp');
+  function num(v) { var n = parseInt(String(v).replace(/\D/g, ''), 10); return isNaN(n) ? 0 : Math.min(n, 9999); }
+  function btn(k) { return form.querySelector('[data-st="' + k + '"]'); }
+  function syncRooms() {
+    var rt = num(rtI.value), rp = num(rpI.value);
+    if (rt && rp > rt) { rp = rt; rpI.value = rt; }
+    btn('rt:-10').disabled = !rt;
+    btn('rp:-10').disabled = !rp;
+    btn('rp:10').disabled = !!rt && rp >= rt;
+  }
+  [rtI, rpI].forEach(function (inp) {
+    inp.addEventListener('input', function () { var n = num(inp.value); inp.value = n ? n : ''; syncRooms(); });
+  });
+  form.querySelectorAll('[data-st]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var p = b.dataset.st.split(':'), inp = p[0] === 'rt' ? rtI : rpI, d = +p[1], n = num(inp.value);
+      n = d > 0 ? Math.floor(n / 10) * 10 + 10 : Math.max(0, Math.ceil(n / 10) * 10 - 10);
+      inp.value = n || ''; setErr(inp, ''); syncRooms();
+    });
+  });
+  syncRooms();
+
+  /* ---------- go-live date picker ---------- */
+  var cal = $('cal'), dpBtn = $('dpBtn'), mo = 0, picked = null;
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function today() { var n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime(); }
+  function lastDay() { var t = new Date(today()); return new Date(t.getFullYear(), t.getMonth(), t.getDate() + MAX_GOLIVE_DAYS).getTime(); }
+  function drawCal() {
+    var n = new Date(), t0 = today(), tMax = lastDay(), vm = new Date(n.getFullYear(), n.getMonth() + mo, 1);
+    var first = (vm.getDay() + 6) % 7, dim = new Date(vm.getFullYear(), vm.getMonth() + 1, 0).getDate(), h = '';
+    for (var i = 0; i < first; i++) h += '<button type="button" class="day" disabled style="visibility:hidden" tabindex="-1"></button>';
+    for (var d = 1; d <= dim; d++) {
+      var ts = new Date(vm.getFullYear(), vm.getMonth(), d).getTime();
+      h += '<button type="button" class="day' + (ts === picked ? ' on' : (ts === t0 ? ' today' : '')) + '" data-ts="' + ts + '"' +
+        (ts < t0 || ts > tMax ? ' disabled' : '') + ' aria-label="' + new Date(ts).toDateString() + '">' + d + '</button>';
+    }
+    $('calDays').innerHTML = h;
+    $('moLabel').textContent = vm.toLocaleDateString(LANG, { month: 'long', year: 'numeric' });
+    $('prevMo').disabled = mo <= 0;
+    $('nextMo').disabled = new Date(vm.getFullYear(), vm.getMonth() + 1, 1).getTime() > tMax;
+  }
+  function openCal() { cal.hidden = false; dpBtn.setAttribute('aria-expanded', 'true'); drawCal(); }
+  function closeCal() { cal.hidden = true; dpBtn.setAttribute('aria-expanded', 'false'); }
+  dpBtn.addEventListener('click', function () { cal.hidden ? openCal() : closeCal(); });
+  $('prevMo').addEventListener('click', function () { if (mo > 0) { mo--; drawCal(); } });
+  $('nextMo').addEventListener('click', function () { if (!$('nextMo').disabled) { mo++; drawCal(); } });
+  $('calDays').addEventListener('click', function (e) {
+    var b = e.target.closest('.day'); if (!b || b.disabled) return;
+    picked = +b.dataset.ts;
+    var dt = new Date(picked), diff = Math.round((picked - today()) / 86400000);
+    $('dpText').textContent = dt.toLocaleDateString(LANG, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    $('dpText').style.color = '#fff';
+    $('dpIn').textContent = diff === 0 ? T('today') : diff === 1 ? T('in_day') : T('in_days', { n: diff });
+    $('dpIn').hidden = false;
+    $('goliveV').value = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+    setErr(dpBtn, ''); closeCal(); dpBtn.focus();
+  });
+  document.addEventListener('click', function (e) { if (!cal.hidden && !e.target.closest('#goliveF')) closeCal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !cal.hidden) { closeCal(); dpBtn.focus(); } });
+
+  /* ---------- logo: click or drag and drop, with preview ---------- */
+  var drop = $('drop'), fileIn = $('logoInput'), pv = $('pv'), pvImg = $('pvImg'), logoF = $('logoF');
+  var logoFile = null, logoUrl = null, OK_EXT = /\.(svg|pdf|png|jpe?g|webp)$/i;
+  function size(n) { return n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
+  function clearLogo() {
+    if (logoUrl) URL.revokeObjectURL(logoUrl);
+    logoFile = logoUrl = null; fileIn.value = '';
+    pvImg.innerHTML = ''; pv.hidden = true; drop.hidden = false;
+  }
+  function takeFile(file) {
+    if (!file) return;
+    if (!OK_EXT.test(file.name)) { setErr(logoF, T('logo_type')); return; }
+    if (file.size > MAX_LOGO_MB * 1048576) { setErr(logoF, T('logo_size')); return; }
+    setErr(logoF, '');
+    if (logoUrl) URL.revokeObjectURL(logoUrl);
+    logoFile = file; logoUrl = URL.createObjectURL(file);
+    $('pvName').textContent = file.name;
+    $('pvMeta').textContent = file.name.split('.').pop().toUpperCase() + ' · ' + size(file.size);
+    var chk = $('pvCheck'); chk.className = ''; chk.textContent = '';
+    pvImg.className = 'pv-img'; pvImg.innerHTML = '';
+    if (/\.pdf$/i.test(file.name)) {
+      pvImg.className = 'pv-img pdf';
+      pvImg.innerHTML = '<span>PDF</span><span style="font-size:11px;font-weight:500">vector file</span>';
+      chk.className = 'ok'; chk.textContent = T('pdf_ok');
+    } else {
+      var img = new Image(); img.alt = 'Logo preview';
+      img.onload = function () {
+        if (/\.svg$/i.test(file.name)) { chk.className = 'ok'; chk.textContent = T('svg_ok'); }
+        else if (img.naturalWidth < MIN_LOGO_WIDTH) { chk.className = 'warn'; chk.textContent = T('px_warn', { w: img.naturalWidth, h: img.naturalHeight }); }
+        else { chk.className = 'ok'; chk.textContent = T('px_ok', { w: img.naturalWidth, h: img.naturalHeight }); }
+      };
+      img.onerror = function () { chk.className = 'warn'; chk.textContent = T('no_preview'); };
+      img.src = logoUrl; pvImg.appendChild(img);
+    }
+    drop.hidden = true; pv.hidden = false;
+  }
+  drop.addEventListener('click', function () { fileIn.click(); });
+  drop.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileIn.click(); } });
+  fileIn.addEventListener('change', function () { takeFile(fileIn.files[0]); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; drop.classList.add('over'); });
+  });
+  ['dragleave', 'dragend'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { if (!drop.contains(e.relatedTarget)) drop.classList.remove('over'); });
+  });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault(); drop.classList.remove('over');
+    takeFile(e.dataTransfer.files && e.dataTransfer.files[0]);
+  });
+  // a file dropped outside the box must not open in the tab
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+  $('pvChange').addEventListener('click', function () { fileIn.click(); });
+  $('pvRemove').addEventListener('click', function () { clearLogo(); drop.focus(); });
+
+  /* ---------- contract step: US state and who signs ---------- */
+  function usState() { var r = form.querySelector('[name="governing_law"]:checked'); return !!r && /US state/.test(r.value); }
+  function otherSigner() { var r = form.querySelector('[name="signer"]:checked'); return !!r && r.value === 'other'; }
+  function syncContract() {
+    $('usStateF').hidden = !usState(); if (!usState()) { $('usState').value = ''; if ($('usState')._csSync) $('usState')._csSync(); setErr($('usState'), ''); }
+    $('signerBox').hidden = !otherSigner();
+    if (!otherSigner()) $('signerBox').querySelectorAll('input').forEach(function (i) { setErr(i, ''); });
+  }
+  form.addEventListener('change', function (e) {
+    if (e.target.name === 'governing_law' || e.target.name === 'signer') syncContract();
+    if (e.target.tagName === 'SELECT') setErr(e.target, '');
+  });
+  syncContract();
+
+  /* ---------- hotel code: the hotel's name, letters and numbers only ---------- */
+  function hotelCode(name) {
+    var c = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\bhotel\b/ig, '').replace(/[^a-z0-9]/ig, '').toUpperCase();
+    return (c || 'HOTEL').slice(0, 15);
+  }
+
+  /* ---------- submit ---------- */
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate(5)) return;
+    var data = new FormData(form);
+    if (logoFile) data.set('logo', logoFile, logoFile.name);
+    var name = (data.get('property_name') || '').trim(), code = hotelCode(name);
+    data.set('hotel_code', code);
+    var sbtn = $('submitBtn'), err = $('formErr');
+    err.hidden = true;
+    function finish(serverCode) {
+      document.querySelectorAll('.js-name').forEach(function (el) { el.textContent = name; });
+      document.querySelectorAll('.js-code').forEach(function (el) { el.textContent = serverCode || code; });
+      $('pageForm').hidden = true; $('pageDone').hidden = false;
+      window.scrollTo(0, 0); $('doneTitle').focus({ preventScroll: true });
+    }
+    if (!SUBMIT_URL) { finish(); return; }
+    sbtn.disabled = true;
+    fetch(SUBMIT_URL, { method: 'POST', body: data })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json().catch(function () { return {}; }); })
+      .then(function (j) { finish(j && j.code); })
+      .catch(function () { err.textContent = T('send'); err.hidden = false; })
+      .then(function () { sbtn.disabled = false; });
+  });
+
+  /* ---------- dropdowns styled like the design (country, US state) ---------- */
+  function niceSelect(sel, searchText) {
+    var wrap = sel.parentNode, opts = Array.prototype.slice.call(sel.options).filter(function (o) { return o.value; });
+    var ph = sel.options[0] && !sel.options[0].value ? sel.options[0].textContent : '';
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'cs-btn'; btn.setAttribute('aria-haspopup', 'listbox'); btn.setAttribute('aria-expanded', 'false');
+    var lab = sel.closest('label'); if (lab) btn.setAttribute('aria-label', lab.firstChild.textContent.trim());
+    var pop = document.createElement('div'); pop.className = 'cs-pop'; pop.hidden = true;
+    pop.innerHTML = '<input class="cs-q" type="text" autocomplete="off" placeholder="' + searchText + '"><div class="cs-list" role="listbox"></div>';
+    sel.classList.add('cs-native'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    wrap.insertBefore(btn, sel); wrap.appendChild(pop);
+    sel._csBtn = btn;
+    var q = pop.querySelector('.cs-q'), list = pop.querySelector('.cs-list'), act = -1, shown = [];
+    function sync() {
+      var o = sel.selectedOptions[0];
+      btn.textContent = o && o.value ? o.textContent : ph;
+      btn.classList.toggle('ph', !(o && o.value));
+    }
+    sel._csSync = sync;
+    function draw() {
+      var t = q.value.trim().toLowerCase();
+      shown = opts.filter(function (o) { return !t || o.textContent.toLowerCase().indexOf(t) > -1; });
+      list.innerHTML = shown.length ? shown.map(function (o, i) {
+        var on = o.value === sel.value;
+        return '<div class="cs-opt' + (on ? ' on' : '') + (i === act ? ' act' : '') + '" role="option" aria-selected="' + on + '" data-i="' + i + '">' +
+          o.textContent.replace(/&/g, '&amp;').replace(/</g, '&lt;') + (on ? '<svg width="14" height="12" viewBox="0 0 12 10" aria-hidden="true"><path d="M1.5 5.3 4.6 8.2 10.5 1.8" fill="none" stroke="#66fcf1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>' : '') + '</div>';
+      }).join('') : '<div class="cs-none">No match</div>';
+      var a = list.querySelector('.act') || list.querySelector('.on'); if (a) a.scrollIntoView({ block: 'nearest' });
+    }
+    function open() {
+      document.querySelectorAll('.cs-pop').forEach(function (p) { if (p !== pop) p.hidden = true; });
+      pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); q.value = '';
+      act = -1; draw(); act = shown.findIndex(function (o) { return o.value === sel.value; }); draw(); q.focus();
+    }
+    function close(f) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (f) btn.focus(); }
+    function pick(i) {
+      var o = shown[i]; if (!o) return;
+      sel.value = o.value; sync(); close(true);
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    btn.addEventListener('click', function () { pop.hidden ? open() : close(); });
+    btn.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(); } });
+    q.addEventListener('input', function () { act = 0; draw(); });
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); act = Math.min(shown.length - 1, act + 1); draw(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); act = Math.max(0, act - 1); draw(); }
+      else if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); pick(act < 0 ? 0 : act); }
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === 'Tab') close();
+    });
+    list.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    // the dropdown sits inside a <label>: stop its clicks from re-clicking the button
+    pop.addEventListener('click', function (e) { e.preventDefault(); });
+    list.addEventListener('click', function (e) { var d = e.target.closest('.cs-opt'); if (d) pick(+d.dataset.i); });
+    list.addEventListener('mousemove', function (e) {
+      var d = e.target.closest('.cs-opt'); if (!d || +d.dataset.i === act) return;
+      var old = list.querySelector('.act'); if (old) old.classList.remove('act');
+      act = +d.dataset.i; d.classList.add('act');
+    });
+    document.addEventListener('click', function (e) { if (!pop.hidden && !wrap.contains(e.target)) close(); });
+    sync();
+  }
+  niceSelect($('country'), T('search_country'));
+  niceSelect($('usState'), T('search_state'));
+
+  show(0);
+})();
+
+</script>
+</body>
+</html>
