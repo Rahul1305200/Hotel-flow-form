@@ -441,15 +441,17 @@ header{margin:20px 20px 0!important;height:71px;box-sizing:border-box;padding:8p
 
   /* ---------- hotel code: the hotel's name, letters and numbers only ---------- */
   function hotelCode(name) {
-    var c = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\bhotel\b/ig, '').replace(/[^a-z0-9]/ig, '').toUpperCase();
-    return (c || 'HOTEL').slice(0, 15);
+    // whole words only, at most 15 letters: "Grand Hotel Lake Como Resort" becomes GRANDLAKECOMO
+    var words = name.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\bhotel\b/ig, ' ').toUpperCase().split(/[^A-Z0-9]+/).filter(Boolean), c = '';
+    for (var i = 0; i < words.length; i++) { if ((c + words[i]).length > 15) break; c += words[i]; }
+    return c || (words[0] || 'HOTEL').slice(0, 15);
   }
 
   /* ---------- no server yet: the design of the CRM page, in the same browser, reads the request from here ---------- */
   function keepHere(d, code) {
     try {
       var all = JSON.parse(localStorage.getItem('youmind-hotel-pilots-new') || '[]'), g = function (k) { return String(d.get(k) || '').trim().slice(0, 120); };
-      all.push({ code: code, name: g('property_name'), country: ($('country').selectedOptions[0] || {}).textContent || '', eu: g('country'), rooms: Number(g('rooms_pilot')) || 0, owner: g('owner_name'), title: g('owner_title'), date: g('golive_date'), law: g('us_state'), types: d.getAll('room_types[]').map(String), points: d.getAll('touchpoints[]').map(String) });
+      all.push({ code: code, name: g('property_name'), country: ($('country').selectedOptions[0] || {}).textContent || '', eu: g('country'), rooms: Number(g('rooms_pilot')) || 0, owner: g('owner_name'), title: g('owner_title'), oe: g('owner_email'), bn: g('budget_name'), be: g('budget_email'), date: g('golive_date'), entity: g('legal_entity'), address: g('address'), m4: g('measure_4'), signer: d.get('signer') === 'other' ? { n: g('signer_name'), t: g('signer_title'), e: g('signer_email') } : null, law: g('us_state'), types: d.getAll('room_types[]').map(String), points: d.getAll('touchpoints[]').map(String) });
       localStorage.setItem('youmind-hotel-pilots-new', JSON.stringify(all.slice(-20)));
     } catch (_) { /* private window: the thank-you page still shows */ }
   }
